@@ -7,7 +7,6 @@ const executablePath = existsSync(preinstalled) ? preinstalled : undefined;
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  globalSetup: './tests/e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
   use: {
@@ -16,10 +15,18 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'pnpm build && pnpm start -p 3100',
+    // Fresh embedded database each run, seeded before the server opens it (PGlite allows one process at a time).
+    command: 'rm -rf .e2e-db && pnpm db:seed && pnpm build && pnpm start -p 3100',
     url: 'http://localhost:3100/login',
     timeout: 300_000,
     reuseExistingServer: false,
-    env: { DATABASE_URL: 'pglite:./.e2e-db', E2E_AUTH_BYPASS: '1', NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54321', NEXT_PUBLIC_SUPABASE_ANON_KEY: 'e2e' },
+    env: {
+      DATABASE_URL: 'pglite:./.e2e-db',
+      E2E_AUTH_BYPASS: '1',
+      SEED_ADMIN_EMAIL: 'e2e@example.com',
+      SEED_ADMIN_NAME: 'E2E Admin',
+      NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:54321',
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: 'e2e',
+    },
   },
 });
