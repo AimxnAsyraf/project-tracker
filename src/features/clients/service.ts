@@ -5,6 +5,8 @@ import { clients, contacts, projects, type Client, type Contact } from '@/db/sch
 import { assertAdmin, type Actor } from '@/lib/auth/actor';
 import { ConflictError, NotFoundError } from '@/lib/errors';
 import { optionalText, parse } from '@/lib/validate';
+import { listMeetings } from '@/features/meetings/service';
+import { listDocs } from '@/features/docs/service';
 
 const clientSchema = z.object({
   name: z.string().trim().min(1, 'Client name is required.').max(120, 'Client name is too long (max 120).'),
@@ -91,15 +93,17 @@ export async function listContactsForClient(db: Db, clientId: string): Promise<C
 export async function getClientOverview(db: Db, id: string) {
   const [client] = await db.select().from(clients).where(eq(clients.id, id));
   if (!client) throw new NotFoundError('Client not found.');
-  const [clientContacts, clientProjects] = await Promise.all([
+  const [clientContacts, clientProjects, clientMeetings, clientDocs] = await Promise.all([
     listContactsForClient(db, id),
     db
       .select({ id: projects.id, name: projects.name, status: projects.status, deadline: projects.deadline })
       .from(projects)
       .where(eq(projects.clientId, id))
       .orderBy(asc(projects.name)),
+    listMeetings(db, { clientId: id }),
+    listDocs(db, { clientId: id }),
   ]);
-  return { client, contacts: clientContacts, projects: clientProjects };
+  return { client, contacts: clientContacts, projects: clientProjects, meetings: clientMeetings, docs: clientDocs };
 }
 
 /** All contacts with their client id, for attendee pickers. */

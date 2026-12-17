@@ -78,3 +78,23 @@ describe('clients service', () => {
     expect(rows[1]).toMatchObject({ id: b.id, projectCount: 0, activeProjectCount: 0 });
   });
 });
+
+describe('client overview', () => {
+  test("getClientOverview includes the client's meetings and docs", async () => {
+    const { createMeeting } = await import('@/features/meetings/service');
+    const { createDoc } = await import('@/features/docs/service');
+    const db = await createTestDb();
+    const m = await makeActor(db);
+    const c = await createClient(db, m, { name: 'Acme' });
+    const other = await createClient(db, m, { name: 'Beta' });
+    const base = { attendeeUserIds: [], attendeeContactIds: [] };
+    await createMeeting(db, m, { ...base, title: 'Older', startsAt: '2026-01-01T00:00:00Z', clientId: c.id });
+    await createMeeting(db, m, { ...base, title: 'Newer', startsAt: '2027-01-01T00:00:00Z', clientId: c.id });
+    await createMeeting(db, m, { ...base, title: 'Not theirs', startsAt: '2027-01-01T00:00:00Z', clientId: other.id });
+    await createDoc(db, m, { title: 'Brief', clientId: c.id });
+    await createDoc(db, m, { title: 'SOP' });
+    const overview = await getClientOverview(db, c.id);
+    expect(overview.meetings.map((x) => x.title)).toEqual(['Newer', 'Older']);
+    expect(overview.docs.map((x) => x.title)).toEqual(['Brief']);
+  });
+});

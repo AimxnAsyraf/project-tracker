@@ -11,6 +11,8 @@ import { buttonVariants } from '@/components/ui/button';
 import { requireActor } from '@/lib/auth/session';
 import { NotFoundError } from '@/lib/errors';
 import { formatDate } from '@/lib/labels';
+import { MeetingList } from '@/features/meetings/components/meeting-list';
+import { DocList } from '@/features/docs/components/doc-list';
 import { ClientDetailsForm, ContactsSection } from './client-forms';
 
 async function load(id: string) {
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<'/clients/[id]'>): 
 export default async function ClientPage({ params }: PageProps<'/clients/[id]'>) {
   const { id } = await params;
   const actor = await requireActor();
-  const { client, contacts, projects } = await load(id);
+  const { client, contacts, projects, meetings, docs } = await load(id);
   return (
     <>
       <PageHeader
@@ -85,6 +87,30 @@ export default async function ClientPage({ params }: PageProps<'/clients/[id]'>)
           contacts={contacts.map((c) => ({ id: c.id, name: c.name, role: c.role ?? '', email: c.email ?? '', phone: c.phone ?? '' }))}
         />
       </section>
+      <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Meetings</h2>
+            <Link href={`/meetings/new?client=${client.id}`} className={buttonVariants({ size: 'sm', variant: 'outline' })}>New meeting</Link>
+          </div>
+          {meetings.length === 0 ? (
+            <p className="rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">No meetings yet.</p>
+          ) : (
+            <MeetingList meetings={meetings} />
+          )}
+        </section>
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Docs</h2>
+            <Link href={`/docs/new?client=${client.id}`} className={buttonVariants({ size: 'sm', variant: 'outline' })}>New doc</Link>
+          </div>
+          {docs.length === 0 ? (
+            <p className="rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">No client docs yet.</p>
+          ) : (
+            <DocList docs={docs} showOwner={false} />
+          )}
+        </section>
+      </div>
     </>
   );
 }
