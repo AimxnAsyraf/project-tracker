@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listClients } from '@/features/clients/service';
 import { PageHeader } from '@/components/page-header';
 import { EmptyState } from '@/components/empty-state';
@@ -10,7 +10,7 @@ import { buttonVariants } from '@/components/ui/button';
 export const metadata: Metadata = { title: 'Clients' };
 
 export default async function ClientsPage() {
-  const clients = await listClients(await getDb());
+  const clients = await listClients(await getAuthedDb());
   return (
     <>
       <PageHeader

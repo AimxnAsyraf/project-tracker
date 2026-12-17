@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listDocs } from '@/features/docs/service';
 import { DocList } from '@/features/docs/components/doc-list';
 import { EmptyState } from '@/components/empty-state';
@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/ui/button';
 
 export default async function ProjectDocsPage({ params }: PageProps<'/projects/[id]/docs'>) {
   const { id } = await params;
-  const docs = await listDocs(await getDb(), { projectId: id });
+  const docs = await listDocs(await getAuthedDb(), { projectId: id });
   return (
     <div className="space-y-4">
       <div className="flex justify-end">

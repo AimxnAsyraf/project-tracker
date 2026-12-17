@@ -4,7 +4,7 @@ import { cache } from 'react';
 import { getDb } from '@/db';
 import type { Actor } from './actor';
 import { E2E_COOKIE, isE2EBypass } from './bypass';
-import { resolveSignIn } from './sign-in';
+import { resolveSignIn, trustedGoogleEmail } from './sign-in';
 import { createSupabaseServerClient } from './supabase';
 
 /** Email of the signed-in Google account, or null. */
@@ -12,7 +12,7 @@ export const getSessionEmail = cache(async (): Promise<string | null> => {
   if (isE2EBypass()) return (await cookies()).get(E2E_COOKIE)?.value ?? null;
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.auth.getUser();
-  return data.user?.email ?? null;
+  return trustedGoogleEmail(data.user);
 });
 
 /** The signed-in team member. Redirects to /login when signed out or not on the team list. */

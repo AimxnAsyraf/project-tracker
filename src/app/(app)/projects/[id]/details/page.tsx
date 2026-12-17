@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { getProjectFormOptions } from '@/features/projects/form-options';
 import { ProjectForm } from '@/features/projects/components/project-form';
 import { deleteProjectAction } from '@/features/projects/actions';
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<'/projects/[id]/det
 
 export default async function ProjectDetailsPage({ params }: PageProps<'/projects/[id]/details'>) {
   const { id } = await params;
-  const [actor, project, options] = await Promise.all([requireActor(), loadProject(id), getDb().then(getProjectFormOptions)]);
+  const [actor, project, options] = await Promise.all([requireActor(), loadProject(id), getAuthedDb().then(getProjectFormOptions)]);
   return (
     <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
       <section className="space-y-3">

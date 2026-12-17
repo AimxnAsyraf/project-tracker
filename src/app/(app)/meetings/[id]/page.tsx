@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Pencil } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listUsers } from '@/features/users/service';
 import { deleteMeetingAction } from '@/features/meetings/actions';
 import { ConfirmDelete } from '@/components/confirm-delete';
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/meetings/[id]'>):
 
 export default async function MeetingPage({ params }: PageProps<'/meetings/[id]'>) {
   const { id } = await params;
-  const [actor, meeting, users] = await Promise.all([requireActor(), loadMeeting(id), getDb().then(listUsers)]);
+  const [actor, meeting, users] = await Promise.all([requireActor(), loadMeeting(id), getAuthedDb().then(listUsers)]);
   const isAdmin = actor.role === 'admin';
   return (
     <div className="max-w-4xl">

@@ -5,7 +5,7 @@ import type { Db } from '@/db';
 import { clients, docs, projects, users, type Doc } from '@/db/schema';
 import { assertAdmin, type Actor } from '@/lib/auth/actor';
 import { NotFoundError, ValidationError } from '@/lib/errors';
-import { optionalId, parse } from '@/lib/validate';
+import { optionalId, parse, isUuid } from '@/lib/validate';
 
 export type DocInput = {
   title: string;
@@ -52,6 +52,7 @@ export async function deleteDoc(db: Db, actor: Actor, id: string): Promise<void>
 }
 
 export async function getDoc(db: Db, id: string) {
+  if (!isUuid(id)) throw new NotFoundError('Doc not found.');
   const [doc] = await db.select().from(docs).where(eq(docs.id, id));
   if (!doc) throw new NotFoundError('Doc not found.');
   return { ...doc, content: doc.content as JSONContent | null };

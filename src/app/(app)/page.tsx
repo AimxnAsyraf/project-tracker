@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { projectStatus, type ProjectStatus } from '@/db/schema';
 import { listProjectCards } from '@/features/projects/progress';
 import { getProjectFormOptions } from '@/features/projects/form-options';
@@ -29,7 +29,7 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
     leadId: id(sp.lead),
     status: projectStatus.enumValues.includes(status as ProjectStatus) ? (status as ProjectStatus) : undefined,
   };
-  const db = await getDb();
+  const db = await getAuthedDb();
   const [cards, options] = await Promise.all([listProjectCards(db, filters), getProjectFormOptions(db)]);
   const filtered = Object.values(filters).some(Boolean);
 

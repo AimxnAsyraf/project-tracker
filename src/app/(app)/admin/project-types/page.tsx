@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listProjectTypes } from '@/features/projects/service';
 import { deleteProjectTypeAction } from '@/features/projects/actions';
 import { PageHeader } from '@/components/page-header';
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Project types' };
 
 export default async function ProjectTypesPage() {
   await requireAdminPage();
-  const types = await listProjectTypes(await getDb());
+  const types = await listProjectTypes(await getAuthedDb());
   return (
     <div className="max-w-xl">
       <PageHeader title="Project types" description="Used to group and filter projects." />

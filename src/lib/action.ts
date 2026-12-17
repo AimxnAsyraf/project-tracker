@@ -1,6 +1,7 @@
 import { getDb, type Db } from '@/db';
 import type { Actor } from '@/lib/auth/actor';
 import { requireActor } from '@/lib/auth/session';
+import { toAppError } from '@/lib/db-errors';
 import { AppError } from '@/lib/errors';
 
 export type ActionResult<T = void> = { ok: true; data: T } | { ok: false; error: string };
@@ -13,6 +14,8 @@ export async function runAction<T>(fn: (db: Db, actor: Actor) => Promise<T>): Pr
     return { ok: true, data: await fn(db, actor) };
   } catch (err) {
     if (err instanceof AppError) return { ok: false, error: err.message };
+    const mapped = toAppError(err);
+    if (mapped) return { ok: false, error: mapped.message };
     throw err;
   }
 }

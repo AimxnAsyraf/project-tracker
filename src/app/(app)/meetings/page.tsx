@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listMeetings } from '@/features/meetings/service';
 import { MeetingList } from '@/features/meetings/components/meeting-list';
 import { listClients } from '@/features/clients/service';
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'Meetings' };
 export default async function MeetingsPage({ searchParams }: PageProps<'/meetings'>) {
   const { client } = await searchParams;
   const clientId = typeof client === 'string' && /^[0-9a-f-]{36}$/i.test(client) ? client : undefined;
-  const db = await getDb();
+  const db = await getAuthedDb();
   const [meetings, clients] = await Promise.all([listMeetings(db, { clientId }), listClients(db)]);
   return (
     <>

@@ -8,7 +8,7 @@ import {
 } from '@/db/schema';
 import { assertAdmin, type Actor } from '@/lib/auth/actor';
 import { ConflictError, NotFoundError, ValidationError } from '@/lib/errors';
-import { optionalDate, optionalId, parse } from '@/lib/validate';
+import { optionalDate, optionalId, parse, isUuid } from '@/lib/validate';
 
 export type ProjectInput = {
   name: string;
@@ -103,6 +103,7 @@ export async function setProjectLinks(
 const lead = alias(users, 'lead');
 
 export async function getProject(db: Db, id: string) {
+  if (!isUuid(id)) throw new NotFoundError('Project not found.');
   const [row] = await db
     .select({
       project: projects,

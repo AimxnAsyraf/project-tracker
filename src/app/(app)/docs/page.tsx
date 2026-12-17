@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listDocs } from '@/features/docs/service';
 import { getDocOwnerOptions } from '@/features/docs/form-options';
 import { DocList } from '@/features/docs/components/doc-list';
@@ -25,7 +25,7 @@ export default async function DocsPage({ searchParams }: PageProps<'/docs'>) {
     projectId: projectId && UUID.test(projectId) ? projectId : undefined,
     clientId: clientId && UUID.test(clientId) ? clientId : undefined,
   };
-  const db = await getDb();
+  const db = await getAuthedDb();
   const [docs, options] = await Promise.all([listDocs(db, filters), getDocOwnerOptions(db)]);
   const filtered = !!(q || owner);
   return (

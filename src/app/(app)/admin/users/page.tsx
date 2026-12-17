@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listUsers } from '@/features/users/service';
 import { PageHeader } from '@/components/page-header';
 import { requireAdminPage } from '@/lib/require-admin';
@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Team' };
 
 export default async function UsersPage() {
   const actor = await requireAdminPage();
-  const users = await listUsers(await getDb());
+  const users = await listUsers(await getAuthedDb());
   return (
     <>
       <PageHeader title="Team" description="Only people listed here can sign in with Google." />

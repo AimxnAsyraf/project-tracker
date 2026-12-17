@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { getClientOverview } from '@/features/clients/service';
 import { deleteClientAction } from '@/features/clients/actions';
 import { PageHeader } from '@/components/page-header';
@@ -17,7 +17,7 @@ import { ClientDetailsForm, ContactsSection } from './client-forms';
 
 async function load(id: string) {
   try {
-    return await getClientOverview(await getDb(), id);
+    return await getClientOverview(await getAuthedDb(), id);
   } catch (err) {
     if (err instanceof NotFoundError) notFound();
     throw err;

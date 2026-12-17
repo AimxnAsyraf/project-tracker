@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { listBoard } from '@/features/tasks/service';
 import { listUsers } from '@/features/users/service';
 import { getTaskSourceMeetings } from '@/features/meetings/service';
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<'/projects/[id]/boa
 
 export default async function BoardPage({ params }: PageProps<'/projects/[id]/board'>) {
   const { id } = await params;
-  const db = await getDb();
+  const db = await getAuthedDb();
   const [actor, project, board, users, sources] = await Promise.all([
     requireActor(), loadProject(id), listBoard(db, id), listUsers(db), getTaskSourceMeetings(db, id),
   ]);

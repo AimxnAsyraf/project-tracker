@@ -57,6 +57,8 @@ These steps use your own accounts, and you only do them once.
    Add the callback URL shown in Supabase (*Authentication → Sign In / Providers → Google*) as an
    **Authorized redirect URI**. Paste the client ID and secret into that Supabase Google provider and enable it.
    Supabase's guide: <https://supabase.com/docs/guides/auth/social-login/auth-google>.
+   Then **turn off the Email provider** (*Sign In / Providers → Email*): the app accepts only confirmed Google sign-ins,
+   and leaving email sign-up on just gives strangers a way to create Supabase accounts.
 3. **Allowed redirect URLs.** In Supabase *Authentication → URL Configuration*, set the Site URL to your production
    domain. Add `http://localhost:3000/auth/callback` and `https://<your-domain>/auth/callback` to the redirect URLs.
 4. **Create the tables and the first admin** (run locally against the Supabase database):

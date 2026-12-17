@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getDb } from '@/db';
+import { getAuthedDb } from '@/lib/auth/authed-db';
 import { getProjectFormOptions } from '@/features/projects/form-options';
 import { ProjectForm } from '@/features/projects/components/project-form';
 import { PageHeader } from '@/components/page-header';
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'New project' };
 
 export default async function NewProjectPage({ searchParams }: PageProps<'/projects/new'>) {
   const { client } = await searchParams;
-  const options = await getProjectFormOptions(await getDb());
+  const options = await getProjectFormOptions(await getAuthedDb());
   return (
     <div className="max-w-2xl">
       <PageHeader title="New project" />

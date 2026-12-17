@@ -43,7 +43,7 @@ export function DocEditor({
       return void toast.error('Doc title is required.');
     }
     setStatus('saving');
-    const res = await saveDocAction(doc.id, patch);
+    const res = await saveDocAction(doc.id, patch).catch(() => ({ ok: false as const, error: "Couldn't save. Check your connection and try again." }));
     if (!res.ok) {
       setStatus('error');
       toast.error(res.error);

@@ -29,3 +29,17 @@ describe('assertAdmin', () => {
     expect(() => assertAdmin({ ...member, role: 'admin' })).not.toThrow();
   });
 });
+
+describe('trustedGoogleEmail', () => {
+  const google = { email: 'a@x.com', email_confirmed_at: '2026-12-17T00:00:00Z', app_metadata: { provider: 'google', providers: ['google'] } };
+  test('accepts a confirmed Google identity', async () => {
+    const { trustedGoogleEmail } = await import('@/lib/auth/sign-in');
+    expect(trustedGoogleEmail(google)).toBe('a@x.com');
+  });
+  test('rejects email/password and unconfirmed identities', async () => {
+    const { trustedGoogleEmail } = await import('@/lib/auth/sign-in');
+    expect(trustedGoogleEmail({ ...google, app_metadata: { provider: 'email', providers: ['email'] } })).toBeNull();
+    expect(trustedGoogleEmail({ ...google, email_confirmed_at: undefined })).toBeNull();
+    expect(trustedGoogleEmail(null)).toBeNull();
+  });
+});

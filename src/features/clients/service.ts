@@ -4,7 +4,7 @@ import type { Db } from '@/db';
 import { clients, contacts, projects, type Client, type Contact } from '@/db/schema';
 import { assertAdmin, type Actor } from '@/lib/auth/actor';
 import { ConflictError, NotFoundError } from '@/lib/errors';
-import { optionalText, parse } from '@/lib/validate';
+import { optionalText, parse, isUuid } from '@/lib/validate';
 import { listMeetings } from '@/features/meetings/service';
 import { listDocs } from '@/features/docs/service';
 
@@ -91,6 +91,7 @@ export async function listContactsForClient(db: Db, clientId: string): Promise<C
 }
 
 export async function getClientOverview(db: Db, id: string) {
+  if (!isUuid(id)) throw new NotFoundError('Client not found.');
   const [client] = await db.select().from(clients).where(eq(clients.id, id));
   if (!client) throw new NotFoundError('Client not found.');
   const [clientContacts, clientProjects, clientMeetings, clientDocs] = await Promise.all([

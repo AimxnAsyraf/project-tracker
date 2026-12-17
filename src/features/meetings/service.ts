@@ -9,7 +9,7 @@ import {
 import { appendTask } from '@/features/tasks/service';
 import { assertAdmin, type Actor } from '@/lib/auth/actor';
 import { NotFoundError, ValidationError } from '@/lib/errors';
-import { optionalDate, optionalId, parse } from '@/lib/validate';
+import { optionalDate, optionalId, parse, isUuid } from '@/lib/validate';
 
 /** Tiptap JSON document. Stored as-is in jsonb. */
 export type RichText = JSONContent | null;
@@ -240,6 +240,7 @@ export async function listMeetings(db: Db, filters: { projectId?: string; client
 }
 
 export async function getMeeting(db: Db, id: string) {
+  if (!isUuid(id)) throw new NotFoundError('Meeting not found.');
   const [meeting] = await db.select().from(meetings).where(eq(meetings.id, id));
   if (!meeting) throw new NotFoundError('Meeting not found.');
   const [attUsers, attContacts, items, project, client] = await Promise.all([

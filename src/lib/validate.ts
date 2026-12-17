@@ -25,3 +25,6 @@ export const optionalText = z
   .optional()
   .nullable()
   .transform((v) => (v && v.trim() ? v.trim() : null));
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (v: string) => UUID.test(v);
