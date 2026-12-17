@@ -101,3 +101,11 @@ export async function getClientOverview(db: Db, id: string) {
   ]);
   return { client, contacts: clientContacts, projects: clientProjects };
 }
+
+/** All contacts with their client id, for attendee pickers. */
+export async function listAllContacts(db: Db) {
+  return db
+    .select({ id: contacts.id, name: contacts.name, clientId: contacts.clientId })
+    .from(contacts)
+    .orderBy(asc(contacts.name));
+}

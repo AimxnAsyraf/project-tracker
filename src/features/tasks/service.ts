@@ -39,7 +39,7 @@ const createSchema = z.object({
 });
 const updateSchema = z.object(fields).partial();
 
-type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
+export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0];
 
 async function nextPosition(tx: Db | Tx, projectId: string, status: TaskStatus): Promise<number> {
   const [{ m }] = await tx
@@ -65,15 +65,21 @@ async function columnIds(tx: Tx, projectId: string, status: TaskStatus, excludeI
   return rows.map((r) => r.id);
 }
 
+/** Inserts a task at the bottom of its column, inside an existing transaction. */
+export async function appendTask(
+  tx: Tx,
+  values: Omit<typeof tasks.$inferInsert, 'position'> & { status: TaskStatus },
+): Promise<Task> {
+  const position = await nextPosition(tx, values.projectId, values.status);
+  const [row] = await tx.insert(tasks).values({ ...values, position }).returning();
+  return row;
+}
+
 export async function createTask(db: Db, _actor: Actor, projectId: string, input: TaskInput): Promise<Task> {
   const data = parse(createSchema, input);
   const [project] = await db.select({ id: projects.id }).from(projects).where(eq(projects.id, projectId));
   if (!project) throw new ValidationError('Project not found.');
-  return db.transaction(async (tx) => {
-    const position = await nextPosition(tx, projectId, data.status);
-    const [row] = await tx.insert(tasks).values({ ...data, projectId, position }).returning();
-    return row;
-  });
+  return db.transaction((tx) => appendTask(tx, { ...data, projectId }));
 }
 
 /** Edits a task. Changing its status moves it to the bottom of the new column. */

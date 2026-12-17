@@ -6,6 +6,7 @@ import {
   type DragEndEvent, type DragOverEvent, type DragStartEvent,
 } from '@dnd-kit/core';
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -86,11 +87,13 @@ export function Board({
   initial,
   users,
   isAdmin,
+  sourceMeetings = {},
 }: {
   projectId: string;
   initial: BoardData;
   users: Option[];
   isAdmin: boolean;
+  sourceMeetings?: Record<string, { id: string; title: string }>;
 }) {
   const [board, setBoard] = useState(initial);
   const [activeTask, setActiveTask] = useState<TaskCardData | null>(null);
@@ -196,6 +199,16 @@ export function Board({
         users={users}
         isAdmin={isAdmin}
         onClose={() => setOpenTaskId(null)}
+        extra={
+          openTask && sourceMeetings[openTask.id] ? (
+            <p className="text-sm text-muted-foreground">
+              From meeting:{' '}
+              <Link className="font-medium text-foreground hover:underline" href={`/meetings/${sourceMeetings[openTask.id].id}`}>
+                {sourceMeetings[openTask.id].title}
+              </Link>
+            </p>
+          ) : null
+        }
       />
     </>
   );

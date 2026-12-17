@@ -128,3 +128,17 @@
     @apply font-sans;
   }
 }
+/* Rich text (Tiptap) */
+.rich-text { font-size: 0.9375rem; line-height: 1.65; }
+.rich-text > * + * { margin-top: 0.65em; }
+.rich-text h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 1.2em; }
+.rich-text h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1em; }
+.rich-text ul { list-style: disc; padding-left: 1.4em; }
+.rich-text ol { list-style: decimal; padding-left: 1.4em; }
+.rich-text li > p { margin: 0.15em 0; }
+.rich-text a { text-decoration: underline; text-underline-offset: 2px; }
+.rich-text blockquote { border-left: 3px solid var(--border); padding-left: 0.9em; color: var(--muted-foreground); }
+.rich-text code { font-family: var(--font-mono); font-size: 0.875em; background: var(--muted); padding: 0.1em 0.3em; border-radius: 4px; }
+.rich-text p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); color: var(--muted-foreground); float: left; height: 0; pointer-events: none;
+}
