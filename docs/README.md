@@ -4,7 +4,7 @@
 |---|---|
 | [User guide](user-guide.md) | You use the app: signing in, projects, the board, meetings, docs, admin tasks |
 | [Setup](setup.md) | You want to run the app on your computer, run the checks, or change the database |
-| [Deployment](deployment.md) | You're putting it online (Supabase + Google + Vercel), updating it, or troubleshooting sign-in |
+| [Deployment](deployment.md) | You're putting it online (Netlify + Supabase + Google, all on free plans), updating it, or troubleshooting sign-in |
 | [Architecture](architecture.md) | You're changing the code: folder layout, request flow, data model, conventions |
 | [Decisions and known limitations](decisions.md) | You want to know why something works the way it does, or what's left to fix |
 | [Spec](spec.md) | You want the agreed scope of v1 (what's in and what's out) |

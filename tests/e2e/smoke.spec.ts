@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function signInAs(page: Page, email: string) {
-  await page.context().addCookies([{ name: 'e2e_email', value: email, url: 'http://localhost:3100' }]);
+  const url = test.info().project.use.baseURL ?? 'http://localhost:3100';
+  await page.context().addCookies([{ name: 'e2e_email', value: email, url }]);
 }
 
 async function dragTo(page: Page, source: ReturnType<Page['locator']>, target: ReturnType<Page['locator']>) {

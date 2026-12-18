@@ -12,7 +12,7 @@ Update this file when a decision changes.
 | **No Google profile photos**; names show as text | Fewer moving parts, and no external image hosts to allow | Add `avatar_url` on sign-in and an image host in `next.config.ts` |
 | **Google is the only sign-in**, and the Email provider is off in Supabase | Accounts come from an admin's invite list, and email sign-up would let strangers create accounts | Not reversible without adding a sign-up policy |
 | **No notifications** in v1 | Agreed in the spec | A later version |
-| **"Today"** (for overdue flags) uses the server clock, which is **UTC** on Vercel | Simple. Fine for a single-timezone team. | For a UTC+8 team, tasks turn "overdue" 8 hours late. Fix by passing the team's timezone to `todayISO()` (`src/lib/labels.ts`). |
+| **"Today"** (for overdue flags) uses the server clock, which is **UTC** on Netlify (and Vercel) | Simple. Fine for a single-timezone team. | For a UTC+8 team, tasks turn "overdue" 8 hours late. Fix by passing the team's timezone to `todayISO()` (`src/lib/labels.ts`). |
 
 ## Known limitations (deferred)
 
@@ -31,6 +31,8 @@ Found in the final code review. None blocks a 5-person team, but each is worth f
 
 ## History
 
+- **2026-12-18:** Hosting chosen: **Netlify Free + Supabase Free**. Verified by running the browser test suite
+  against a Netlify production build. See [deployment.md](deployment.md).
 - **2026-12-17:** v1 spec agreed ([spec.md](spec.md)) and built from the [plan](plans/2026-12-17-v1-build-plan.md).
   Reviewed, with four issues fixed before the PR: pages check the user themselves, only verified Google emails are
   trusted, the test bypass is locked to embedded databases, and database errors show friendly messages.

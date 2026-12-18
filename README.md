@@ -41,7 +41,7 @@ pnpm e2e --trace off
 |---|---|
 | [User guide](docs/user-guide.md) | How the team uses the app |
 | [Setup](docs/setup.md) | Run it locally, environment variables, schema changes |
-| [Deployment](docs/deployment.md) | Supabase + Google + Vercel, updates, backups, troubleshooting |
+| [Deployment](docs/deployment.md) | Free hosting on Netlify + Supabase, Google sign-in, updates, backups, troubleshooting |
 | [Architecture](docs/architecture.md) | Code layout, request flow, data model, conventions |
 | [Decisions](docs/decisions.md) | Why things work as they do, and known limitations |
 | [Spec](docs/spec.md) | Agreed v1 scope |
