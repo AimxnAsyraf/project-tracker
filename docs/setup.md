@@ -56,7 +56,7 @@ Then sign in:
 To act as someone else, invite them under **Team** and change the cookie to their email.
 
 > **About the shortcut.** `E2E_AUTH_BYPASS=1` skips Google entirely and trusts the cookie. Unless `DATABASE_URL` is an embedded
-> `pglite:` database (and never on Vercel production), every request fails with an error naming the problem. Don't put it
+> `pglite:` database (so never in production), every request fails with an error naming the problem. Don't put it
 > in any shared environment.
 
 ## 4. Run it with real Google sign-in
