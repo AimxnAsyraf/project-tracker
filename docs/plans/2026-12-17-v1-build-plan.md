@@ -8,7 +8,7 @@
 
 **Tech Stack:** Next.js 16 (App Router, TypeScript, Server Actions) · Tailwind CSS + shadcn/ui · Drizzle ORM + drizzle-kit · Supabase (Postgres + Auth, `@supabase/ssr`) · PGlite (`@electric-sql/pglite`) for tests and e2e · Tiptap (rich text) · dnd-kit (Kanban drag and drop) · Zod (input validation) · Vitest · Playwright · pnpm · Vercel hosting.
 
-**Spec:** `SPEC.md` (project root). Read it before every task.
+**Spec:** `docs/spec.md` (was `SPEC.md` at the project root while v1 was built). Read it before every task.
 
 ## Global Constraints
 
